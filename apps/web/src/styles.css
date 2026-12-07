@@ -1,0 +1,207 @@
+/* Rent & Suites — web app styles.
+   Palette echoes the demo page: dark-first, one accent per action family. */
+
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #30363d;
+  --ink: #f0f6fc;
+  --muted: #8b949e;
+  --accent: #388bfd;
+  --up: #3fb950;
+  --down: #f85149;
+  --warn: #d29922;
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fa;
+    --panel: #ffffff;
+    --line: #d0d7de;
+    --ink: #1f2328;
+    --muted: #656d76;
+    --accent: #0969da;
+    --up: #1a7f37;
+    --down: #cf222e;
+    --warn: #9a6700;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.page { max-width: 1080px; margin: 0 auto; padding: 0 24px 72px; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
+h2 { font-size: clamp(21px, 3vw, 26px); font-weight: 650; }
+h3 { font-size: 17px; font-weight: 620; }
+p { margin: 0 0 12px; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero { padding: 56px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+
+.lede { font-size: clamp(16px, 2.2vw, 19px); color: var(--muted); max-width: 68ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.action {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.action:hover:not(:disabled) { border-color: var(--accent); }
+.action.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.action:disabled { opacity: 0.6; cursor: default; }
+
+section { margin: 0 0 48px; }
+
+.filters {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.filters input,
+.filters select {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.filters input:focus,
+.filters select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.filters > button { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
+
+.post-form { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.cards {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card {
+  position: relative;
+  padding: 18px 18px 14px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+.card-rule {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+}
+.card-meta { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.card-ok { border-color: var(--up); }
+.card-error { border-color: var(--down); }
+.price { font-size: 19px; font-weight: 700; margin: 6px 0 2px; }
+
+/* Listing photos: a card thumbnail, plus the upload preview strip. */
+.card-photo {
+  display: block;
+  width: calc(100% + 26px);
+  margin: -18px 0 10px -26px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.photo-field {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.photo-field legend { padding: 0 6px; font-size: 13px; color: var(--muted); }
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.photo-list li {
+  position: relative;
+  width: 132px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.photo-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photo-list button {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.photo-list button:hover { color: var(--fg); }
+
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  resize: vertical;
+}
+
+/* Loading / empty / error states are handled inline in App.tsx with .lede and role=alert. */

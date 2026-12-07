@@ -1,0 +1,3 @@
+[atom] 21:50:26 first index started (git changed the tree); 9 source file(s) to index
+error: unknown option '--index-only'
+[atom] 21:50:26 re-index ended without finishing after 0s (exit code 1)

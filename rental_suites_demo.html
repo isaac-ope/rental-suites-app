@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rent &amp; Suites — Product Demo</title>
+<style>
+:root {
+  --bg: #0d1117; --panel: #161b22; --line: #30363d;
+  --ink: #f0f6fc; --muted: #8b949e; --accent: #388bfd;
+  --accent-soft: rgba(56,139,253,.15);
+  --up: #3fb950; --down: #f85149; --warn: #d29922;
+  --up-soft: rgba(63,185,80,.15); --down-soft: rgba(248,81,73,.15);
+  --measure: 68ch; --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* The chart SVGs come from the dashboard renderer, so they are drawn against
+   the dashboard's token names. Without these, every chart label in a site
+   resolved to an undefined variable and fell back to black on a dark panel.
+   Aliasing rather than restyling is what keeps a chart one implementation. */
+:root {
+  --text-main: var(--ink); --text-muted: var(--muted);
+  --card-bg: var(--panel); --card-border: var(--line);
+  --success: var(--up); --success-soft: var(--up-soft);
+  --danger: var(--down); --danger-soft: var(--down-soft);
+  --font-family: var(--font);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f8fa; --panel: #ffffff; --line: #d0d7de;
+    --ink: #1f2328; --muted: #656d76; --accent: #0969da;
+    --accent-soft: rgba(9,105,218,.1);
+    --up: #1a7f37; --down: #cf222e; --warn: #9a6700;
+    --up-soft: rgba(26,127,55,.12); --down-soft: rgba(207,34,46,.12);
+  }
+}
+[data-theme="light"] {
+  --bg: #f6f8fa; --panel: #ffffff; --line: #d0d7de;
+  --ink: #1f2328; --muted: #656d76; --accent: #0969da;
+  --accent-soft: rgba(9,105,218,.1);
+  --up: #1a7f37; --down: #cf222e; --warn: #9a6700;
+  --up-soft: rgba(26,127,55,.12); --down-soft: rgba(207,34,46,.12);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.6;
+}
+.skip {
+  position: absolute; left: -9999px; top: 0; padding: 10px 14px;
+  background: var(--accent); color: #fff; border-radius: 0 0 var(--radius) 0; z-index: 10;
+}
+.skip:focus { left: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: 0 24px 72px; }
+section, header.hero { margin: 0 0 48px; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
+h2 { font-size: clamp(21px, 3vw, 26px); font-weight: 650; }
+h3 { font-size: 17px; font-weight: 620; }
+p { margin: 0 0 12px; max-width: var(--measure); }
+.eyebrow {
+  margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 650;
+  letter-spacing: .09em; text-transform: uppercase;
+}
+.hero { padding: 56px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+.lede { font-size: clamp(16px, 2.2vw, 19px); color: var(--muted); max-width: var(--measure); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.action {
+  display: inline-block; padding: 10px 18px; border: 1px solid var(--line);
+  border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.action:hover { border-color: var(--accent); }
+.action.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.action.is-inert { color: var(--muted); }
+.metrics {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.metric { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.metric-label { margin: 0 0 6px; color: var(--muted); font-size: 12.5px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; }
+.metric-value { margin: 0; font-size: 30px; font-weight: 680; letter-spacing: -0.02em; }
+.metric-change { margin: 6px 0 0; font-size: 13px; font-weight: 600; }
+.metric-change.is-up { color: var(--up); }
+.metric-change.is-down { color: var(--down); }
+.metric-change.is-flat { color: var(--muted); }
+.metric-sub { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card {
+  position: relative; display: block; padding: 20px 20px 18px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--panel); overflow: hidden;
+}
+.card.is-link { color: inherit; text-decoration: none; }
+.card.is-link:hover { border-color: var(--accent); }
+.card-rule { position: absolute; inset: 0 auto 0 0; width: 3px; }
+.card-tag {
+  display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 650;
+}
+.card p { font-size: 14.5px; color: var(--muted); }
+.card-meta { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+caption { padding: 12px 16px; color: var(--muted); font-size: 13px; text-align: left; }
+th, td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+thead th {
+  color: var(--muted); font-size: 12px; font-weight: 650;
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+}
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td.is-number, th.is-number { text-align: right; font-variant-numeric: tabular-nums; }
+.chart { margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.chart svg { display: block; width: 100%; height: auto; max-height: 340px; }
+.points { margin: 0; padding-left: 22px; max-width: var(--measure); }
+.points li { margin: 0 0 8px; }
+.callout {
+  padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); background: var(--panel);
+}
+.callout.is-success { border-left-color: var(--up); }
+.callout.is-warning { border-left-color: var(--warn); }
+.callout h3 { margin-bottom: 8px; }
+.callout p:last-child { margin-bottom: 0; }
+.contact { margin: 0; display: grid; gap: 1px; border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; background: var(--line); }
+.contact-row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; background: var(--panel); }
+.contact dt { padding: 12px 16px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.contact dd { margin: 0; padding: 12px 16px; font-size: 14.5px; }
+.contact a { color: var(--accent); }
+.cta {
+  padding: 32px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); text-align: left;
+}
+.site-footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) {
+  .page { padding: 0 16px 56px; }
+  .hero { padding-top: 36px; }
+  .contact-row { grid-template-columns: 1fr; }
+  .contact dd { padding-top: 0; }
+  .cta { padding: 22px; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .action, .skip { display: none; }
+  .card, .metric, .chart, .table-wrap, .callout, .cta { break-inside: avoid; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<main id="main">
+<header class="hero"><h1>Find your next apartment or property. Or post one in minutes.</h1><p class="lede">Rent &amp; Suites connects searchers (renters and buyers) with posters (landlords or vacating tenants). One showcase, two interfaces — photos, location, proximity to expressways and landmarks, and price, front and centre.</p><div class="actions"><a class="action is-primary" href="#search-view">Try the search view</a><a class="action" href="#post-view">See the post-a-vacancy view</a></div></header>
+<section><p class="eyebrow">The flow</p><h2>How it works end to end</h2><p>A poster (landlord or the person vacating) creates a listing: property type (rent or sale), photos, address, landmark/expressway proximity, rent or price, and availability date.</p><p>A searcher browses listings, filters by rent-or-sale, price range, bedrooms, and proximity to landmarks or the expressway, and opens a listing showcase. From there they send an enquiry.</p><p>The poster receives the enquiry, replies, and marks the unit as reserved, then rented/sold — which pulls it off the search grid automatically.</p><p>Every listing carries the same four pillars: photos, location, proximity, and price — whether it is a rental or a property going for sale.</p></section>
+<section><p class="eyebrow">Search interface</p><h2>For people finding a place</h2><div class="cards"><article class="card"><span class="card-rule" style="background:#388bfd"></span><h3>Smart browse</h3><p>Grid of listings with photo, location, landmark distance and rent — or sale price.</p><p class="card-meta">Rent · Sale · filters</p></article><article class="card"><span class="card-rule" style="background:#3fb950"></span><h3>Proximity search</h3><p>Sort by distance to the expressway, a landmark, or a chosen address.</p><p class="card-meta">Map-aware</p></article><article class="card"><span class="card-rule" style="background:#d29922"></span><h3>Listing showcase</h3><p>Full photo gallery, map pin, rent breakdown, and one-tap enquiry.</p><p class="card-meta">Photos + map</p></article><article class="card"><span class="card-rule" style="background:#f85149"></span><h3>Saved &amp; enquiries</h3><p>Shortlist favourites and track enquiry status per listing.</p><p class="card-meta">Shortlist</p></article></div></section>
+<section><p class="eyebrow">Post interface</p><h2>For landlords &amp; vacating tenants</h2><div class="cards"><article class="card"><span class="card-rule" style="background:#388bfd"></span><h3>Post a vacancy</h3><p>A guided form: rent or sale, photos, address, proximity notes, price, availability.</p><p class="card-meta">5-minute flow</p></article><article class="card"><span class="card-rule" style="background:#3fb950"></span><h3>Vacating mode</h3><p>A tenant moving out re-posts their own unit — same wizard, tagged &#x27;vacating owner&#x27;.</p><p class="card-meta">Sublet / re-post</p></article><article class="card"><span class="card-rule" style="background:#d29922"></span><h3>Dashboard</h3><p>See views, enquiries and status for each listing you own.</p><p class="card-meta">Enquiries inbox</p></article><article class="card"><span class="card-rule" style="background:#f85149"></span><h3>Status lifecycle</h3><p>Available → Under enquiry → Reserved → Rented/Sold. One tap each.</p><p class="card-meta">Auto-delisting</p></article></div></section>
+<section><p class="eyebrow">Search results</p><h2>What the showcase looks like with real data</h2><div class="table-wrap"><table><caption>Sample inventory. Every row carries the same four pillars: photos, location, proximity, price.</caption><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Location</th><th scope="col">Proximity</th><th scope="col">Price</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Palm Court Suite 4B, Lekki</th><td>Rent</td><td>Lekki, Lagos</td><td>0.8 km — Lekki-Epe Expressway</td><td>₦2,400,000 / yr</td><td>Available</td></tr><tr><th scope="row">Sunrise Apartments 12, Ikeja</th><td>Rent</td><td>Ikeja, Lagos</td><td>1.2 km — Oba Adesida Rd landmark</td><td>₦1,800,000 / yr</td><td>Under enquiry</td></tr><tr><th scope="row">Green Terrace Villa, Ajah</th><td>Sale</td><td>Ajah, Lagos</td><td>0.4 km — Ajah roundabout</td><td>₦85,000,000</td><td>Available</td></tr><tr><th scope="row">Marina Heights 22B</th><td>Rent</td><td>Victoria Island</td><td>0.3 km — Falomo Bridge</td><td>₦5,500,000 / yr</td><td>Reserved</td></tr><tr><th scope="row">Oakfield Duplex, Ibadan Express</th><td>Sale</td><td>Ibadan</td><td>0.6 km — Ibadan Expressway</td><td>₦45,000,000</td><td>Available</td></tr></tbody></table></div></section>
+<section class="cta"><h2>Next decision: architecture</h2><p>Once the demo feels right, we pick the stack: (A) a static demo → full web app with a real backend, (B) mobile-first PWA with offline-friendly browsing, or (C) native mobile apps for both interfaces. The one-pager in the workspace records this decision.</p><div class="actions"><span class="action is-primary is-inert">Open the architecture one-pager</span></div></section>
+</main>
+
+</div>
+</body>
+</html>

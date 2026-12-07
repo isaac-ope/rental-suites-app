@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# The SQLite database and uploaded photos are runtime data, not source.
+apps/api/data/
+apps/api/uploads/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
